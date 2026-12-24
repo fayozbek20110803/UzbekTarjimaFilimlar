@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UzbekTarjimaFilimlar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&display=swap">
+<style>
+:root{--bg:#eef0f5;--surface:#fff;--ink:#151a2b;--mute:#5d6580;--line:#d6dae6;--accent:#f0b429;--on-accent:#1a1400;--danger:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1320;--surface:#182036;--ink:#eef1fa;--mute:#98a2c0;--line:#2a3452}}
+:root[data-theme="dark"]{--bg:#0e1320;--surface:#182036;--ink:#eef1fa;--mute:#98a2c0;--line:#2a3452}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+h1,h2,.brand{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:12px 14px 8px;border-bottom:1px solid var(--line)}
+.bar{display:flex;gap:8px;align-items:center;max-width:960px;margin:0 auto}
+.search{flex:1;min-width:0;height:36px;border-radius:18px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0 14px;font-size:14px}
+.dots{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:22px;font-weight:700;line-height:1;display:grid;place-items:center}
+.menu{position:absolute;right:14px;top:62px;width:240px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.25);display:none}
+.menu.open{display:block}
+.menu a,.menu button{display:flex;align-items:center;gap:10px;width:100%;padding:12px;border:0;background:none;border-radius:10px;text-align:left;text-decoration:none;color:var(--ink)}
+.menu a:hover,.menu button:hover{background:var(--bg)}
+.menu .ic{width:22px;text-align:center;font-weight:700;color:var(--accent)}
+.tabs{display:flex;gap:8px;overflow-x:auto;max-width:960px;margin:10px auto 0;padding-bottom:4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:8px 16px;border-radius:18px;border:1px solid var(--line);background:var(--surface)}
+.tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+main{max-width:960px;margin:0 auto;padding:16px 14px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:13px 10px}
+.card{border:0;background:none;padding:0;text-align:left;display:block;width:100%}
+.poster{aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#394a7d,#1c2340);display:grid;place-items:center;color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-size:28px;font-weight:700}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.card .t{margin-top:6px;font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.empty{text-align:center;color:var(--mute);padding:60px 10px}
+.overlay{position:fixed;inset:0;z-index:20;background:rgba(5,8,18,.6);display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:var(--surface);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet.full{height:92vh;display:flex;flex-direction:column;padding-bottom:0}
+@media(min-width:600px){.overlay{align-items:center}.sheet{border-radius:20px}}
+.sheet h2{margin:0 0 14px;font-size:22px}
+.field{display:block;margin-bottom:14px}
+.field span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.field input,.field select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px}
+.btn{height:46px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+.err{color:var(--danger);min-height:20px;font-size:14px;margin:0 0 8px}
+.alist{flex:1;overflow:auto;margin:0 -18px;padding:0 18px 90px}
+.item{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.item .th{width:48px;height:72px;border-radius:8px;overflow:hidden;flex:none;background:linear-gradient(160deg,#394a7d,#1c2340)}
+.item .th img{width:100%;height:100%;object-fit:cover}
+.item .m{flex:1;min-width:0}
+.item .m b{display:block;overflow-wrap:anywhere}
+.item .m small{color:var(--mute)}
+.item button{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:14px}
+.fab{position:absolute;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;border:0;background:var(--accent);color:var(--on-accent);font-size:32px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.sheet.full .top{display:flex;justify-content:space-between;align-items:center}
+.preview{width:90px;height:135px;border-radius:10px;object-fit:cover;display:none;margin-bottom:14px}
+.field textarea{width:100%;min-height:100px;resize:vertical;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:12px;font:inherit;font-size:15px}
+.detail-sheet{padding:18px;max-height:94vh}
+.detail-poster{width:100%;max-height:48vh;aspect-ratio:2/3;object-fit:contain;background:var(--bg);border-radius:12px;display:block;margin:0 auto 16px}
+.detail-title{font-size:25px!important;line-height:1.2;margin:0 0 10px!important}
+.detail-desc{color:var(--mute);font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 18px}
+.download{display:block;width:100%;text-align:center;text-decoration:none;padding:14px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:17px}
+</style>
+</head>
+<body>
+<header>
+<div class="bar">
+<input id="q" class="search" type="search" placeholder="Kino qidirish" autocomplete="off" aria-label="Kino qidirish">
+<button class="dots" id="dots" aria-label="Menyu" aria-expanded="false">&#8942;</button>
+</div>
+<div class="menu" id="menu" role="menu">
+<button id="mTheme"><span class="ic">&#9681;</span><span id="mThemeT">Qora rejim</span></button>
+<a href="https://t.me/fayozbek365" target="_blank" rel="noopener"><span class="ic">&#9993;</span>Admin bilan bog‘lanish</a>
+<button id="mAdd"><span class="ic">+</span>Kino qo‘shish</button>
+</div>
+<div class="tabs" id="tabs"></div>
+</header>
+<main><div class="grid" id="grid"></div><div class="empty" id="empty" hidden></div></main>
+<div class="overlay" id="ovPass"><div class="sheet">
+<h2>Admin paroli</h2>
+<label class="field"><span>Parolni kiriting</span><input id="pw" type="password" autocomplete="off"></label>
+<p class="err" id="pwErr"></p>
+<div class="row"><button class="btn" data-close>Bekor qilish</button><button class="btn pri" id="pwOk">Kirish</button></div>
+</div></div>
+<div class="overlay" id="ovAdmin"><div class="sheet full">
+<div class="top"><h2>Kinolar</h2><button class="btn" data-close>Yopish</button></div>
+<div class="alist" id="alist"></div><button class="fab" id="fab" aria-label="Kino qo‘shish">+</button>
+</div></div>
+<div class="overlay" id="ovForm"><div class="sheet">
+<h2 id="fTitle">Yangi kino</h2>
+<img class="preview" id="prev" alt="">
+<label class="field"><span>Kino rasmi</span><input id="fImg" type="file" accept="image/*"></label>
+<label class="field"><span>Kino nomi</span><input id="fName" type="text"></label>
+<label class="field"><span>Kino tafsifi</span><textarea id="fDesc" placeholder="Kino haqida qisqacha ma’lumot yozing..."></textarea></label>
+<label class="field"><span>Bo‘lim</span><select id="fSec"></select></label>
+<label class="field" id="newSecBox" hidden><span>Yangi bo‘lim nomi</span><input id="fNewSec" type="text" placeholder="Masalan: Jangari"></label>
+<label class="field"><span>Kino kodi</span><input id="fCode" type="text" inputmode="numeric" placeholder="1290"></label>
+<p class="err" id="fErr"></p>
+<div class="row"><button class="btn" data-close>Bekor qilish</button><button class="btn pri" id="fSave">Saqlash</button></div>
+</div></div>
+<div class="overlay" id="ovDetail"><div class="sheet detail-sheet">
+<div class="top"><span></span><button class="btn" data-close>Yopish</button></div>
+<img id="dImg" class="detail-poster" alt="Kino rasmi">
+<h2 id="dName" class="detail-title"></h2>
+<p id="dDesc" class="detail-desc"></p>
+<a id="dDownload" class="download" href="#">Yuklash</a>
+</div></div>
+<script>
+var SECTIONS=["Marvel","DC","Klassik kinolar","Multfilmlar"];
+var PASS="oq2222";
+var BOT="UzbekTarjimaFilmbot";
+var KEY="kino_demo_movies";
+var SKEY="kino_demo_sections";
+var movies=[],section="Hammasi",query="",editId=null,imgData="";
+function saveSec(){try{localStorage.setItem(SKEY,JSON.stringify(SECTIONS))}catch(e){}}
+function load(){try{var s=localStorage.getItem(SKEY);if(s)SECTIONS=JSON.parse(s)}catch(e){}
+try{var r=localStorage.getItem(KEY);if(r){movies=JSON.parse(r);return}}catch(e){}
+movies=[{id:1,name:"xxxxx",section:"Marvel",code:"1290",img:""}];}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(movies))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function poster(m){return m.img?'<img src="'+m.img+'" alt="">':esc(m.name.slice(0,1).toUpperCase())}
+function renderTabs(){var all=["Hammasi"].concat(SECTIONS);$("tabs").innerHTML=all.map(function(s){return '<button class="tab" aria-pressed="'+(s===section)+'" data-s="'+esc(s)+'">'+esc(s)+'</button>'}).join("")}
+function renderGrid(){var q=query.trim().toLowerCase();var list=movies.filter(function(m){return(section==="Hammasi"||m.section===section)&&(!q||m.name.toLowerCase().indexOf(q)>-1||m.code.indexOf(q)>-1)});
+$("grid").innerHTML=list.map(function(m){return '<button class="card" data-id="'+m.id+'"><div class="poster">'+poster(m)+'</div><div class="t">'+esc(m.name)+'</div></button>'}).join("");
+var e=$("empty");e.hidden=list.length>0;e.textContent=q?"Kino topilmadi. Boshqa nom yozib ko‘ring.":"Bu bo‘limda hali kino yo‘q."}
+function renderAdmin(){$("alist").innerHTML=movies.length?movies.map(function(m){return '<div class="item"><div class="th">'+(m.img?'<img src="'+m.img+'" alt="">':'')+'</div><div class="m"><b>'+esc(m.name)+'</b><small>'+esc(m.section)+' · kod '+esc(m.code)+'</small></div><button data-edit="'+m.id+'">Tahrirlash</button><button data-del="'+m.id+'">O‘chirish</button></div>'}).join(""):'<div class="empty">Kino yo‘q. Pastdagi + bilan qo‘shing.</div>'}
+function open_(id){$(id).classList.add("open")}
+function close_(id){$(id).classList.remove("open")}
+document.querySelectorAll("[data-close]").forEach(function(b){b.onclick=function(){b.closest(".overlay").classList.remove("open")}});
+document.querySelectorAll(".overlay").forEach(function(o){o.addEventListener("click",function(e){if(e.target===o)o.classList.remove("open")})});
+$("q").oninput=function(e){query=e.target.value;renderGrid()};
+$("tabs").onclick=function(e){var b=e.target.closest(".tab");if(!b)return;section=b.dataset.s;renderTabs();renderGrid()};
+/* Kino kartasi bosilganda tafsilot oynasi ochiladi. */
+$("grid").onclick=function(e){var c=e.target.closest(".card");if(!c)return;var m=movies.filter(function(x){return String(x.id)===c.dataset.id})[0];if(!m)return;
+$("dName").textContent=m.name;$("dDesc").textContent=m.description||"Tafsilot kiritilmagan.";
+var di=$("dImg");if(m.img){di.src=m.img;di.style.display="block"}else{di.removeAttribute("src");di.style.display="none"}
+$("dDownload").href="https://t.me/"+BOT+"?start="+encodeURIComponent(String(m.code).trim());open_("ovDetail")};
+$("dots").onclick=function(e){e.stopPropagation();var o=$("menu").classList.toggle("open");$("dots").setAttribute("aria-expanded",o)};
+document.addEventListener("click",function(e){if(!e.target.closest("#menu")){$("menu").classList.remove("open");$("dots").setAttribute("aria-expanded","false")}});
+function isDark(){var t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches}
+function themeLabel(){$("mThemeT").textContent=isDark()?"Oq rejim":"Qora rejim"}
+$("mTheme").onclick=function(){var n=isDark()?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("kino_theme",n)}catch(e){}themeLabel()};
+$("mAdd").onclick=function(){$("menu").classList.remove("open");$("pw").value="";$("pwErr").textContent="";open_("ovPass");setTimeout(function(){$("pw").focus()},50)};
+function tryPass(){if($("pw").value===PASS){close_("ovPass");renderAdmin();open_("ovAdmin")}else{$("pwErr").textContent="Parol noto‘g‘ri. Qayta urinib ko‘ring."}}
+$("pwOk").onclick=tryPass;$("pw").onkeydown=function(e){if(e.key==="Enter")tryPass()};
+function renderSec(sel){$("fSec").innerHTML=SECTIONS.map(function(s){return '<option value="'+esc(s)+'">'+esc(s)+'</option>'}).join("")+'<option value="__new">+ Yangi bo‘lim qo‘shish</option>';$("fSec").value=sel;$("newSecBox").hidden=true;$("fNewSec").value=""}
+$("fSec").onchange=function(){var n=$("fSec").value==="__new";$("newSecBox").hidden=!n;if(n)$("fNewSec").focus()};
+function openForm(id){editId=id;imgData="";$("fErr").textContent="";$("fImg").value="";var m=id?movies.filter(function(x){return x.id===id})[0]:null;$("fTitle").textContent=m?"Kinoni tahrirlash":"Yangi kino";$("fName").value=m?m.name:"";$("fDesc").value=m?(m.description||""):"";renderSec(m?m.section:SECTIONS[0]);$("fCode").value=m?m.code:"";imgData=m?m.img:"";var p=$("prev");if(imgData){p.src=imgData;p.style.display="block"}else{p.style.display="none"}open_("ovForm")}
+$("fab").onclick=function(){openForm(null)};
+$("alist").onclick=function(e){var ed=e.target.closest("[data-edit]"),de=e.target.closest("[data-del]");if(ed)openForm(+ed.dataset.edit);if(de&&confirm("Bu kinoni o‘chirasizmi?")){movies=movies.filter(function(x){return String(x.id)!==de.dataset.del});save();renderAdmin();renderGrid()}};
+$("fImg").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var w=360,h=Math.round(im.height*w/im.width),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);imgData=c.toDataURL("image/jpeg",0.75);var p=$("prev");p.src=imgData;p.style.display="block"};im.src=r.result};r.readAsDataURL(f)};
+$("fSave").onclick=function(){var n=$("fName").value.trim(),d=$("fDesc").value.trim(),c=$("fCode").value.trim(),s=$("fSec").value,newSec=false;
+if(s==="__new"){s=$("fNewSec").value.trim();if(!s){$("fErr").textContent="Yangi bo‘lim nomini yozing.";return}if(s.toLowerCase()==="hammasi"){$("fErr").textContent="Bu nom band. Boshqa nom yozing.";return}var ex=SECTIONS.filter(function(x){return x.toLowerCase()===s.toLowerCase()})[0];if(ex)s=ex;else newSec=true}
+if(!n){$("fErr").textContent="Kino nomini yozing.";return}if(!c){$("fErr").textContent="Kino kodini yozing.";return}
+if(movies.some(function(x){return x.code===c&&x.id!==editId})){$("fErr").textContent="Bu kod band. Boshqa kod yozing.";return}
+if(editId){movies=movies.map(function(x){return x.id===editId?{id:x.id,name:n,description:d,section:s,code:c,img:imgData}:x})}else{movies.push({id:Date.now(),name:n,description:d,section:s,code:c,img:imgData})}
+if(newSec){SECTIONS.push(s);saveSec();renderTabs()}save();close_("ovForm");renderAdmin();renderGrid()};
+try{var th=localStorage.getItem("kino_theme");if(th)document.documentElement.dataset.theme=th}catch(e){}
+load();themeLabel();renderTabs();renderGrid();
+</script>
+</body>
+</html>
